@@ -1,11 +1,129 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 ---
 
-<Layout>
+<Header />
+<main class="terms">
+  <h1>Terms & Conditions</h1>
 
-</Layout>
+  <section>
+    <h2>General info</h2>
+    <p>
+      The following terms and conditions (henceforth: the terms and conditions) are valid between you and Jeppe Vidstrup Jewelry (43782060) (henceforth: Jeppe Vidstrup Jewelry; may be referred to as "us" and "we") and apply to all use of and orders
+      placed on Jeppe Vidstrup Jewelry website jeppevidstrup.com, and orders made by telephone, e-mail or Instagram with Jeppe Vidstrup Jewelry customer service team (henceforth together: the "website"). Please note that Jeppe Vidstrup Jewelry does
+      not guarantee that all products presented on the website are in stock or are available for purchase.
+    </p>
+    <p>
+      Jeppe Vidstrup Jewelry reserves its right to stop selling a product. Jeppe Vidstrup Jewelry reserves the right to revise the terms and conditions at any time. The date of the latest update is found in the final section of the terms and
+      conditions. Users are responsible for keeping themselves updated with such changes. Please note that the terms and conditions valid for your order is always the terms and conditions that is in effect as of the time that you place your order and
+      not a later version. You should keep a copy of these terms and conditions for future reference.
+    </p>
+  </section>
+
+  <section>
+    <h2>Placing an order</h2>
+    <p>
+      By using the website and/or placing an order on the website, by telephone, e-mail or by Instagram you confirm that you have read the terms and conditions and the privacy policy, and that you accept them. Please make sure that you have read and
+      understood the terms and conditions before you place an order. Before you place your order, you will be given the opportunity to review your selections, the information you have provided, the total price of your order and correct any input
+      errors.
+    </p>
+    <p>
+      Please note that products in your shopping bag are not reserved and may be purchased by other customers until you have placed the order at checkout and received the order confirmation email. If prolonged inactivity causes your connection to the
+      website to fail, your selection of products may be lost. In such case, you will be required to re-enter your selection of products to the shopping bag.
+    </p>
+  </section>
+
+  <section>
+    <h2>Order confirmation</h2>
+    <p>After submitting your order, we will send you an order confirmation e-mail with your order number, details of the product you have ordered from us, your payment details and delivery details.</p>
+    <p>Please note that the confirmation e-mail is an acknowledgement that we have received your order and is not an acceptance of the order.</p>
+  </section>
+
+  <section>
+    <h2>Disclaimer</h2>
+    <p>
+      Jeppe Vidstrup Jewelry cannot guarantee that the content of www.jeppevidstrup.com is at all time free of inaccuracies or typographical errors, or up-to-date. Jeppe Vidstrup Jewelry is allowed to, at any time, change the sites content and items
+      available in the product range. Errors may occur, even though Jeppe Vidstrup Jewelry always strives to display the correct texts, images and pricing on the site and web shop.
+    </p>
+    <p>
+      In case of you being charged the wrong amount when shopping from www.jeppevidstrup.com, we will give you the option of placing a new order with the correct price or by cancelling your order. If we cannot get in touch with you, we will cancel
+      your order automatically. Jeppe Vidstrup Jewelry cannot be held responsible for any damage caused from using the site or from not being able to use the site. A problem-free, uninterrupted and secure access to the site cannot be guaranteed by
+      Jeppe Vidstrup Jewelry.
+    </p>
+  </section>
+
+  <section>
+    <h2>Payment</h2>
+    <p>
+      You can pay by Visa, Mastercard and American Express. Visa and Mastercard are verified by a secure code. The order amount will be captured from your account as soon as your order has been placed. If you wish to cancel your order before it has
+      been shipped, please contact us and we will issue a refund back to your account. We do our best to make the website as secure as possible.
+    </p>
+    <p>
+      All credit/debit card transactions on the website are processed using Stripe, a secure online payment gateway that encrypts your card details in a secure host environment. Payment will be debited and cleared from your account upon acceptance of
+      your order by Jeppe Vidstrup Jewelry. You confirm that the credit/debit card that is being used is yours or that you have been specifically authorized by the owner of the
+    </p>
+  </section>
+</main>
+
+<Footer />
 
 <style>
+  .terms {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+    color: #000;
+  }
 
+  h1 {
+    font-family: "Forum", serif;
+    font-size: 24px;
+    letter-spacing: 1.3;
+    font-weight: 350;
+    text-transform: uppercase;
+    margin-top: 4rem;
+    margin-bottom: 45px;
+  }
+
+  h2 {
+    font-family: "Forum", sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 1.3;
+    margin-bottom: 17px;
+  }
+
+  p {
+    font-family: "Work Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  section {
+    margin-bottom: 24px;
+  }
+
+  @media (min-width: 758px) {
+    .terms {
+      padding: 60px 80px 100px;
+    }
+
+    h1 {
+      font-size: 35px;
+      margin-bottom: 50px;
+    }
+
+    h2 {
+      font-size: 23px;
+      margin-top: 4rem;
+    }
+
+    p {
+      font-size: 17px;
+    }
+  }
 </style>
