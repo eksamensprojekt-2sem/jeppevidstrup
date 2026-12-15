@@ -1,187 +1,424 @@
 ---
 import Layout from "../layouts/Layout.astro";
 ---
+
 <Layout>
-    <section class="info_intro">
-        <h1>INFORMATIONS</h1>
-        <p>Everything you need to know about shipping, returns, sizing and caring for your jewelry.</p>
-    </section>
-    <section class="info_grid">
-        <div class="info_box" id="shipping">
-            <h2>SHIPPING</h2>
-            <p>Information about shipping and delivery.</p>
-            <button data-dialog="shipping_dialog">Read more</button>
-        </div>
-        <div class="info_box" id="sizeguide">
-            <h2>SIZE GUIDE</h2>
-            <p>Find the perfect fit for your jewelry.</p>
-            <button data-dialog="sizeguide_dialog">Read more</button>
-        </div>
-        <div class="info_box" id="returns">
-            <h2>RETURNS</h2>
-            <p>Information about returns and exchanges.</p>
-            <button data-dialog="returns_dialog">Read more</button>
-        </div>
-        <div class="info_box" id="productcare">
-            <h2>PRODUCT CARE</h2>
-            <p>Learn how to care for your jewelry.</p>
-            <button data-dialog="productcare_dialog">Read more</button>
-        </div>
-    </section>
-    <dialog id="shipping_dialog" aria-labelledby="shipping_title">
-        <button class="close_button" aria-label="Close">×</button>
-        <p>The final shipping fee is calculated and added at checkout based on your supplied location.<br/>
-If your location is not available, please get in touch at hello@jeppevidstrup.com and I will arrange an alternative shipping option.<br/>
-<br/>Most items are shipped within 1-2 working days, but please note that some items are made to order. <br/>For products that are made to order, expect a production time of approximately 2 weeks. If you order more than one item they will be shipped together.
-Shipping and production times are provided as guidelines only. <br/> <br/>
-Orders will be delivered to your home adress or to your local service point. A delivery notification will be sent via text message or email when your package is delivered or ready to be collected. <br/>All orders are traceable through the tracking number provided together with your digital receipt.
-<br/><br/>If you refuse your order or if we cannot deliver the package due to wrong or incomplete information, shipping and any other fees (such as import taxes and duties) that may have been added will be deducted from your refund.
-Jeppe Vidstrup Jewelry insures each purchase during time in transit until it is delivered to you.</p>
-    </dialog>
-<dialog id="sizeguide_dialog" aria-labelledby="sizeguide_title">
-    <button class="close_button" aria-label="Close">×</button>
+  <section class="info_intro">
+    <h1>INFORMATIONS</h1>
+    <p>Everything you need to know about shipping, returns, sizing and caring for your jewelry.</p>
+  </section>
+  <section class="info_grid">
+    <div class="info_box" id="shipping">
+      <h2>SHIPPING</h2>
+      <p>Information about shipping and delivery.</p>
+      <button data-dialog="shipping_dialog">Read more</button>
+    </div>
+    <div class="info_box" id="sizeguide">
+      <h2>SIZE GUIDE</h2>
+      <p>Find the perfect fit for your jewelry.</p>
+      <button data-dialog="sizeguide_dialog">Read more</button>
+    </div>
+    <div class="info_box" id="returns">
+      <h2>RETURNS</h2>
+      <p>Information about returns and exchanges.</p>
+      <button data-dialog="returns_dialog">Read more</button>
+    </div>
+    <div class="info_box" id="productcare">
+      <h2>PRODUCT CARE</h2>
+      <p>Learn how to care for your jewelry.</p>
+      <button data-dialog="productcare_dialog">Read more</button>
+    </div>
+  </section>
+  <dialog id="shipping_dialog" aria-labelledby="shipping_title">
+    <button class="close_button" aria-label="Close">
+      x
+    </button>
+    <p>
+      The final shipping fee is calculated and added at checkout based on your supplied location.
+      <br />
+      If your location is not available, please get in touch at hello@jeppevidstrup.com and I will arrange an alternative shipping option.
+      <br />
+      <br />
+      Most items are shipped within 1-2 working days, but please note that some items are made to order. <br />
+      For products that are made to order, expect a production time of approximately 2 weeks. If you order more than one item they will be shipped together. Shipping and production times are provided as guidelines only. <br /> <br />
+      Orders will be delivered to your home adress or to your local service point. A delivery notification will be sent via text message or email when your package is delivered or ready to be collected. <br />
+      All orders are traceable through the tracking number provided together with your digital receipt.
+      <br />
+      <br />
+      If you refuse your order or if we cannot deliver the package due to wrong or incomplete information, shipping and any other fees (such as import taxes and duties) that may have been added will be deducted from your refund. Jeppe Vidstrup
+      Jewelry insures each purchase during time in transit until it is delivered to you.
+    </p>
+  </dialog>
+  <dialog id="sizeguide_dialog" aria-labelledby="sizeguide_title">
+    <button class="close_button" aria-label="Close">
+      x
+    </button>
     <table class="size_table">
-        <thead>
-            <tr>
-                <th scope="col">BRACELETS</th>
-                <th scope="col">CM</th>
-                <th scope="col">IN</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td></td><td>17</td><td>6.7</td></tr>
-            <tr><td></td><td>18</td><td>7.1</td></tr>
-            <tr><td></td><td>19</td><td>7.5</td></tr>
-            <tr><td></td><td>20</td><td>7.9</td></tr>
-            <tr><td></td><td>21</td><td>8.3</td></tr>
-        </tbody>
+      <thead>
+        <tr>
+          <th scope="col">BRACELETS</th>
+          <th scope="col">CM</th>
+          <th scope="col">IN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td></td>
+          <td>17</td>
+          <td>6.7</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>18</td>
+          <td>7.1</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>19</td>
+          <td>7.5</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>20</td>
+          <td>7.9</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>21</td>
+          <td>8.3</td>
+        </tr>
+      </tbody>
     </table>
     <table class="size_table">
-        <thead>
-            <tr>
-                <th scope="col">NECKLACES</th>
-                <th scope="col">CM</th>
-                <th scope="col">IN</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td></td><td>42</td><td>16.5</td></tr>
-            <tr><td></td><td>44</td><td>17.3</td></tr>
-            <tr><td></td><td>45</td><td>17.7</td></tr>
-            <tr><td></td><td>46</td><td>18.1</td></tr>
-            <tr><td></td><td>48</td><td>18.9</td></tr>
-            <tr><td></td><td>50</td><td>19.7</td></tr>
-            <tr><td></td><td>52</td><td>20.5</td></tr>
-        </tbody>
+      <thead>
+        <tr>
+          <th scope="col">NECKLACES</th>
+          <th scope="col">CM</th>
+          <th scope="col">IN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td></td>
+          <td>42</td>
+          <td>16.5</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>44</td>
+          <td>17.3</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>45</td>
+          <td>17.7</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>46</td>
+          <td>18.1</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>48</td>
+          <td>18.9</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>50</td>
+          <td>19.7</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>52</td>
+          <td>20.5</td>
+        </tr>
+      </tbody>
     </table>
     <table class="ring_table">
-    <thead>
+      <thead>
         <tr>
-               <th scope="col">RINGS</th>
-            <th>EU</th>
-            <th>Ø MM</th>
-            <th>UK</th>
-            <th>US</th>
-            <th>JP</th>
+          <th scope="col">RINGS</th>
+          <th>EU</th>
+          <th>Ø MM</th>
+          <th>UK</th>
+          <th>US</th>
+          <th>JP</th>
         </tr>
-    </thead>
-    <tbody>
-        <tr><td></td><td>45</td><td>14.3</td><td>G</td><td>3.4</td><td>5</td></tr>
-        <tr><td></td><td>46</td><td>14.6</td><td>G 1/2</td><td>3.7</td><td>6</td></tr>
-        <tr><td></td><td>47</td><td>15</td><td>H 1/2</td><td>4.1</td><td>7</td></tr>
-        <tr><td></td><td>48</td><td>15.3</td><td>I 1/2</td><td>4.5</td><td>8</td></tr>
-        <tr><td></td><td>49</td><td>15.6</td><td>J</td><td>4.9</td><td>9</td></tr>
-        <tr><td></td><td>50</td><td>15.9</td><td>K</td><td>5.3</td><td>10</td></tr>
-        <tr><td></td><td>51</td><td>16.2</td><td>K 1/2</td><td>5.7</td><td>10.5</td></tr>
-        <tr><td></td><td>52</td><td>16.6</td><td>L 1/2</td><td>6.1</td><td>11.5</td></tr>
-        <tr><td></td><td>53</td><td>16.9</td><td>M 1/2</td><td>6.4</td><td>12.5</td></tr>
-        <tr><td></td><td>54</td><td>17.2</td><td>N</td><td>6.8</td><td>13.5</td></tr>
-        <tr><td></td><td>55</td><td>17.5</td><td>O</td><td>7.2</td><td>14.5</td></tr>
-        <tr><td></td><td>56</td><td>17.8</td><td>P</td><td>7.6</td><td>15.5</td></tr>
-        <tr><td></td><td>57</td><td>18.1</td><td>P 1/2</td><td>8</td><td>16.5</td></tr>
-        <tr><td></td><td>58</td><td>18.5</td><td>Q 1/2</td><td>8.4</td><td>17.5</td></tr>
-        <tr><td></td><td>59</td><td>18.8</td><td>R</td><td>8.7</td><td>18.5</td></tr>
-        <tr><td></td><td>60</td><td>19.1</td><td>S</td><td>9.1</td><td>19.5</td></tr>
-        <tr><td></td><td>61</td><td>19.4</td><td>T</td><td>9.5</td><td>20</td></tr>
-        <tr><td></td><td>62</td><td>19.7</td><td>T 1/2</td><td>9.3</td><td>21</td></tr>
-        <tr><td></td><td>63</td><td>20.1</td><td>U 1/2</td><td>10.3</td><td>22</td></tr>
-        <tr><td></td><td>64</td><td>20.4</td><td>V</td><td>10.7</td><td>23</td></tr>
-        <tr><td></td><td>65</td><td>20.7</td><td>W</td><td>11.0</td><td>24</td></tr>
-    </tbody>
-</table>
-</dialog>
-    <dialog id="returns_dialog" aria-labelledby="returns_title">
-        <button class="close_button" aria-label="Close">×</button>
-        <p>Register a return
-If you wish to return an item, please register your return by contacting us at hello@jeppevidstrup.com within 14 days of receiving the items.<br/>
-State your order number, the name of the item(s) and size you wish to return.<br/><br/>
-'Ready to wear' items purchased on www.jeppevidstrup.com (with the exception of rings, diamond studs and gold plated or solid gold pieces, as these are custom made to order) are eligible for return or exchange within 14 days of delivery.<br/><br/>
-Items must be returned unused and in their original condition. It is of course allowed to try on items at home, but please do so with care as jewellery are delicate products. Items used for e.g. photoshoots are no longer consider unused.
-Items must be returned in their accompanied packaging, undamaged as they are considered part of the product.<br/><br/>
-Jeppe Vidstrup Jewelry reserves the right to reject any returned items that do not meet the above requirements. If your return is rejected, you will be notified by email.
-The shipping cost, as well as any customs handling fees incurred, will be deducted from your refund.
-Bespoke orders are not eligible for return.</p>
-    </dialog>
-    <dialog id="productcare_dialog" aria-labelledby="productcare_title">
-        <button class="close_button" aria-label="Close">×</button>
-        <p>General info<br/>
-
-Jeppe Vidstrup Jewelry is handcrafted in Copenhagen, using recycled precious metals. Precious metals are delicate elements and will naturally react to their surroundings. To reduce wear I recommend handling your jewellery with care and storing it in a cool and dry environment
-<br/><br/>14K and 18 karat gold<br/>
-Solid gold jewelry is highly durable and resistant to tarnishing, making it ideal for everyday wear. However, gold is a soft metal and can still develop scratches or small dents over time. To maintain its shine, gently clean your jewelry with a soft cloth or a tooth brush and mild soapy water, then dry thoroughly.Avoid exposure to harsh chemicals, perfumes, and abrasive surfaces.
-<br/><br/>925 sterling silver / 935 Argentium silver<br/>
-Silver naturally develops a patina when exposed to oxygen and sulfur particles in the air, chemicals, liquids and substances from the skin. To maintain the finish, use a reducing agent, such as a silver polishing cloth or a silver dip bath. In case of heavy oxidation, sterling silver jewellery can be replated a new layer of fine silver to restore its original colour.
-<br/><br/>Gold plated<br/>
-My gold plated jewelry is 24 karat gold electroplated over a base of 925 sterling silver. The top layer of gold will naturally wear off over time and can be replated to restore its original colour. Gently clean your product using a soft toothbrush or a soft cloth without chemicals and avoid contact with liquids.
-Product services
-I offer restoration of my jewelry, the cost and timeframe is determined on a case to case basis. I offer both repolishing, replating and repairs.
-Submit a request
-To request a product service or a free consultation go to contact.
-<br/><br/>Quality guarantee<br/>
-If you receive an item classified as faulty and/or damaged, you must contact me within 7 days of receipt. Jeppe Vidstrup Jewelry's quality guarantee covers potential manufacturing defects and cannot be held responsible for defects due to:
-- Failure or damage caused by improper use or carelessness e.g. cracks from adjusting cuffs too vigorously/frequently or bending of earring clasps.
-- Aesthetical changes, defects and damages due to normal wear/tear and ageing e.g. scratches/scores, oxidisation of silver or fading of gold plating.
-<br/><br/>Loss of goods<br/>
-
-Jeppe Vidstrup Jewelry is not responsible for any loss of goods. If an item is malfunctioning (e.g loose earring hinge/clasp) the customer is responsible for contacting me when the defect is detected in order to resolve the issue.</p>
-    </dialog>
+      </thead>
+      <tbody>
+        <tr>
+          <td></td>
+          <td>45</td>
+          <td>14.3</td>
+          <td>G</td>
+          <td>3.4</td>
+          <td>5</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>46</td>
+          <td>14.6</td>
+          <td>G 1/2</td>
+          <td>3.7</td>
+          <td>6</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>47</td>
+          <td>15</td>
+          <td>H 1/2</td>
+          <td>4.1</td>
+          <td>7</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>48</td>
+          <td>15.3</td>
+          <td>I 1/2</td>
+          <td>4.5</td>
+          <td>8</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>49</td>
+          <td>15.6</td>
+          <td>J</td>
+          <td>4.9</td>
+          <td>9</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>50</td>
+          <td>15.9</td>
+          <td>K</td>
+          <td>5.3</td>
+          <td>10</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>51</td>
+          <td>16.2</td>
+          <td>K 1/2</td>
+          <td>5.7</td>
+          <td>10.5</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>52</td>
+          <td>16.6</td>
+          <td>L 1/2</td>
+          <td>6.1</td>
+          <td>11.5</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>53</td>
+          <td>16.9</td>
+          <td>M 1/2</td>
+          <td>6.4</td>
+          <td>12.5</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>54</td>
+          <td>17.2</td>
+          <td>N</td>
+          <td>6.8</td>
+          <td>13.5</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>55</td>
+          <td>17.5</td>
+          <td>O</td>
+          <td>7.2</td>
+          <td>14.5</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>56</td>
+          <td>17.8</td>
+          <td>P</td>
+          <td>7.6</td>
+          <td>15.5</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>57</td>
+          <td>18.1</td>
+          <td>P 1/2</td>
+          <td>8</td>
+          <td>16.5</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>58</td>
+          <td>18.5</td>
+          <td>Q 1/2</td>
+          <td>8.4</td>
+          <td>17.5</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>59</td>
+          <td>18.8</td>
+          <td>R</td>
+          <td>8.7</td>
+          <td>18.5</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>60</td>
+          <td>19.1</td>
+          <td>S</td>
+          <td>9.1</td>
+          <td>19.5</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>61</td>
+          <td>19.4</td>
+          <td>T</td>
+          <td>9.5</td>
+          <td>20</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>62</td>
+          <td>19.7</td>
+          <td>T 1/2</td>
+          <td>9.3</td>
+          <td>21</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>63</td>
+          <td>20.1</td>
+          <td>U 1/2</td>
+          <td>10.3</td>
+          <td>22</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>64</td>
+          <td>20.4</td>
+          <td>V</td>
+          <td>10.7</td>
+          <td>23</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>65</td>
+          <td>20.7</td>
+          <td>W</td>
+          <td>11.0</td>
+          <td>24</td>
+        </tr>
+      </tbody>
+    </table>
+  </dialog>
+  <dialog id="returns_dialog" aria-labelledby="returns_title">
+    <button class="close_button" aria-label="Close">
+      x
+    </button>
+    <p>
+      Register a return If you wish to return an item, please register your return by contacting us at hello@jeppevidstrup.com within 14 days of receiving the items.
+      <br />
+      State your order number, the name of the item(s) and size you wish to return.
+      <br />
+      <br />
+      'Ready to wear' items purchased on www.jeppevidstrup.com (with the exception of rings, diamond studs and gold plated or solid gold pieces, as these are custom made to order) are eligible for return or exchange within 14 days of delivery.
+      <br />
+      <br />
+      Items must be returned unused and in their original condition. It is of course allowed to try on items at home, but please do so with care as jewellery are delicate products. Items used for e.g. photoshoots are no longer consider unused. Items
+      must be returned in their accompanied packaging, undamaged as they are considered part of the product.
+      <br />
+      <br />
+      Jeppe Vidstrup Jewelry reserves the right to reject any returned items that do not meet the above requirements. If your return is rejected, you will be notified by email. The shipping cost, as well as any customs handling fees incurred, will be
+      deducted from your refund. Bespoke orders are not eligible for return.
+    </p>
+  </dialog>
+  <dialog id="productcare_dialog" aria-labelledby="productcare_title">
+    <button class="close_button" aria-label="Close">
+      x
+    </button>
+    <p>
+      General info
+      <br />
+      Jeppe Vidstrup Jewelry is handcrafted in Copenhagen, using recycled precious metals. Precious metals are delicate elements and will naturally react to their surroundings. To reduce wear I recommend handling your jewellery with care and storing
+      it in a cool and dry environment
+      <br />
+      <br />
+      14K and 18 karat gold
+      <br />
+      Solid gold jewelry is highly durable and resistant to tarnishing, making it ideal for everyday wear. However, gold is a soft metal and can still develop scratches or small dents over time. To maintain its shine, gently clean your jewelry with a
+      soft cloth or a tooth brush and mild soapy water, then dry thoroughly.Avoid exposure to harsh chemicals, perfumes, and abrasive surfaces.
+      <br />
+      <br />
+      925 sterling silver / 935 Argentium silver
+      <br />
+      Silver naturally develops a patina when exposed to oxygen and sulfur particles in the air, chemicals, liquids and substances from the skin. To maintain the finish, use a reducing agent, such as a silver polishing cloth or a silver dip bath. In
+      case of heavy oxidation, sterling silver jewellery can be replated a new layer of fine silver to restore its original colour.
+      <br />
+      <br />
+      Gold plated
+      <br />
+      My gold plated jewelry is 24 karat gold electroplated over a base of 925 sterling silver. The top layer of gold will naturally wear off over time and can be replated to restore its original colour. Gently clean your product using a soft
+      toothbrush or a soft cloth without chemicals and avoid contact with liquids. Product services I offer restoration of my jewelry, the cost and timeframe is determined on a case to case basis. I offer both repolishing, replating and repairs.
+      Submit a request To request a product service or a free consultation go to contact.
+      <br />
+      <br />
+      Quality guarantee
+      <br />
+      If you receive an item classified as faulty and/or damaged, you must contact me within 7 days of receipt. Jeppe Vidstrup Jewelry's quality guarantee covers potential manufacturing defects and cannot be held responsible for defects due to: -
+      Failure or damage caused by improper use or carelessness e.g. cracks from adjusting cuffs too vigorously/frequently or bending of earring clasps. - Aesthetical changes, defects and damages due to normal wear/tear and ageing e.g.
+      scratches/scores, oxidisation of silver or fading of gold plating.
+      <br />
+      <br />
+      Loss of goods
+      <br />
+      Jeppe Vidstrup Jewelry is not responsible for any loss of goods. If an item is malfunctioning (e.g loose earring hinge/clasp) the customer is responsible for contacting me when the defect is detected in order to resolve the issue.
+    </p>
+  </dialog>
 </Layout>
 <style>
-h1{
-   font-size: 24px;
-   margin-top: 5rem;
-   font-family: h1;
-   letter-spacing: 1.5px;
-}
-p{
-font-family: p;}
-.info_intro {
+  h1 {
+    font-size: 24px;
+    margin-top: 5rem;
+    font-family: h1;
+    letter-spacing: 1.5px;
+  }
+  p {
+    font-family: p;
+  }
+  .info_intro {
     padding: 2rem 1.5rem;
-}
-.info_grid {
+  }
+  .info_grid {
     display: grid;
     grid-template-columns: 1fr;
     justify-items: center;
     gap: 2.5rem;
     padding: 2rem 1rem 4rem;
-}
-.info_box {
+  }
+  .info_box {
     border: 1px solid black;
     width: 220px;
     padding: 1rem;
     text-align: center;
-}
-.info_box h2 {
+  }
+  .info_box h2 {
     font-size: 18px;
     margin: 0 0 1rem;
     font-weight: 900;
     font-family: p;
-}
-.info_box p {
+  }
+  .info_box p {
     font-size: 16px;
     margin-bottom: 1rem;
-}
-button {
+  }
+  button {
     background-color: black;
     color: white;
     border: none;
@@ -189,13 +426,13 @@ button {
     font-family: p;
     font-size: 14px;
     cursor: pointer;
-}
-button:hover {
+  }
+  button:hover {
     background-color: #fff;
     border: 0.5px solid black;
     color: black;
-}
-dialog {
+  }
+  dialog {
     position: fixed;
     width: 85%;
     max-width: 500px;
@@ -206,116 +443,115 @@ dialog {
     color: black;
     padding: 2rem 2rem;
     margin: auto;
-}
-dialog::backdrop {
+  }
+  dialog::backdrop {
     background-color: rgba(0, 0, 0, 0.6);
-}
-.close_button {
+  }
+  .close_button {
     position: absolute;
     top: 0.5rem;
     right: 0.5rem;
     background-color: transparent;
     color: black;
     font-size: 28px;
-}
-.close_button:hover {
+  }
+  .close_button:hover {
     background-color: transparent;
     color: #777777;
-}
-.size_table {
+  }
+  .size_table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 3rem;
-}
-.size_table th,
-.size_table td {
+  }
+  .size_table th,
+  .size_table td {
     font-size: 14px;
     font-family: p;
     padding: 0.7rem 0;
     text-align: right;
-}
-.size_table th:first-child,
-.size_table td:first-child {
+  }
+  .size_table th:first-child,
+  .size_table td:first-child {
     text-align: left;
     width: 70%;
-}
-.size_table th:nth-child(2),
-.size_table td:nth-child(2) {
+  }
+  .size_table th:nth-child(2),
+  .size_table td:nth-child(2) {
     width: 15%;
-}
-.size_table th:nth-child(3),
-.size_table td:nth-child(3) {
+  }
+  .size_table th:nth-child(3),
+  .size_table td:nth-child(3) {
     width: 15%;
-}
-.ring_table {
+  }
+  .ring_table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 3rem;
-}
-.ring_table th,
-.ring_table td {
-        font-family: p;
+  }
+  .ring_table th,
+  .ring_table td {
+    font-family: p;
     font-size: 14px;
     font-weight: 400;
     padding: 0.7rem 0.2rem;
     text-align: right;
-}
-.ring_table th:first-child,
-.ring_table td:first-child {
+  }
+  .ring_table th:first-child,
+  .ring_table td:first-child {
     text-align: left;
-}
-@media (min-width: 768px) {
-        .info_grid {
-        grid-template-columns: repeat(2, 1fr);
-        max-width: 800px;
-        margin: 0 auto;
-        gap: 3rem;
+  }
+  @media (min-width: 768px) {
+    .info_grid {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 800px;
+      margin: 0 auto;
+      gap: 3rem;
     }
     .info_box {
-        width: 300px;
-        padding: 2rem;
+      width: 300px;
+      padding: 2rem;
     }
     dialog {
-        padding: 4rem 3rem;
+      padding: 4rem 3rem;
     }
     .size_table {
-        margin-top: 4rem;
+      margin-top: 4rem;
     }
-  .ring_table {
-        margin-top: 4rem;
+    .ring_table {
+      margin-top: 4rem;
     }
     .ring_table th,
     .ring_table td {
-        font-size: 16px;
-        padding: 1rem 0.5rem;
+      font-size: 16px;
+      padding: 1rem 0.5rem;
     }
     .size_table th,
     .size_table td {
-        font-size: 16px;
-        padding: 1rem 0;
+      font-size: 16px;
+      padding: 1rem 0;
     }
-}
-
+  }
 </style>
 <script>
-    const buttons = document.querySelectorAll("[data-dialog]");
+  const buttons = document.querySelectorAll("[data-dialog]");
 
-    buttons.forEach((button) => {
-        button.addEventListener("click", () => {
-            const id = button.getAttribute("data-dialog");
-            const dialog = document.getElementById(id);
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const id = button.getAttribute("data-dialog");
+      const dialog = document.getElementById(id);
 
-            if (dialog instanceof HTMLDialogElement) {
-                dialog.showModal();
-            }
-        });
+      if (dialog instanceof HTMLDialogElement) {
+        dialog.showModal();
+      }
     });
-    const dialogs = document.querySelectorAll("dialog");
-    dialogs.forEach((dialog) => {
-        const closeButton = dialog.querySelector(".close_button");
+  });
+  const dialogs = document.querySelectorAll("dialog");
+  dialogs.forEach((dialog) => {
+    const closeButton = dialog.querySelector(".close_button");
 
-        closeButton?.addEventListener("click", () => {
-            dialog.close();
-        });
+    closeButton?.addEventListener("click", () => {
+      dialog.close();
     });
+  });
 </script>
