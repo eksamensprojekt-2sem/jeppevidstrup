@@ -10,19 +10,16 @@ import Layout from "../layouts/Layout.astro";
                 <source src="/public/video/header-video.mp4" type="video/mp4" />
             </video>
         </section>
-
         <section class="card image_card">
             <a href="/readytowear">
                 <img src="/images/readytowear.webp" alt="Ready-to-wear jewelry" />
                 <h2>READY-TO-WEAR</h2>
             </a>
-
             <a href="/bespoke">
                 <img src="/images/bespoke.webp" alt="Bespoke jewelry" />
                 <h2>BESPOKE ORDERS</h2>
             </a>
         </section>
-
     </div>
 </Layout>
 
@@ -33,37 +30,33 @@ import Layout from "../layouts/Layout.astro";
         height: 100svh;
         background-color: white;
     }
-
-    .video_card {
-        z-index: 1;
-    }
-
-    .video_card video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-    }
-
+.video_card {
+    overflow: hidden;
+}
+.video_card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transform: scale(1);
+}
     .image_card {
         z-index: 2;
         display: grid;
         grid-template-columns: 1fr;
         grid-template-rows: 1fr 1fr;
     }
-
     .image_card a {
         position: relative;
         overflow: hidden;
     }
-
     .image_card img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         display: block;
     }
-
     .image_card h2 {
         position: absolute;
         bottom: 2rem;
@@ -72,14 +65,12 @@ import Layout from "../layouts/Layout.astro";
         color: white;
         margin: 0;
     }
-
     @media (min-width: 768px) {
         .image_card {
             grid-template-columns: 1fr 1fr;
             grid-template-rows: 1fr;
         }
     }
-
     @media (prefers-reduced-motion: reduce) {
         .card {
             position: relative;
