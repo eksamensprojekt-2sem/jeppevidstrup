@@ -1,4 +1,8 @@
-<header>
+---
+const { color = "black" } = Astro.props;
+---
+
+<header class={color}>
   <nav class="nav-left">
     <a href="/readytowear">READY-TO-WEAR</a>
     <a href="/bespoke">BESPOKE</a>
@@ -78,6 +82,7 @@
     padding: 25px;
     box-sizing: border-box;
     z-index: 100;
+     font-family: p;
   }
   .menu.open {
     display: flex;
@@ -102,17 +107,14 @@
   .nav-right a {
     transition: color 0.3s ease;
   }
-
   .menu a:hover,
   .nav-left a:hover,
   .nav-right a:hover {
     color: #999999;
   }
-
   .burger span {
     transition: background-color 0.3s ease;
   }
-
   .burger:hover span {
     background-color: #999999;
   }
@@ -122,13 +124,28 @@
   .nav-right a {
     transition: color 0.3s ease;
   }
-
   .logo:hover,
   .menu a:hover,
   .nav-left a:hover,
   .nav-right a:hover {
     color: #999999;
   }
+ header.white .logo,
+header.white .nav-left a,
+header.white .nav-right a {
+    color: white;
+}
+header.white .burger span {
+    background-color: white;
+}
+header.white .logo:hover,
+header.white .nav-left a:hover,
+header.white .nav-right a:hover {
+    color: #999999;
+}
+header.white .burger:hover span {
+    background-color: #999999;
+}
   /* Desktop */
   @media (min-width: 758px) {
     header {
@@ -137,11 +154,11 @@
       align-items: center;
       padding: 20px 30px;
     }
-
     .burger,
     .menu,
     .menu.open {
       display: none;
+      
     }
 
     .logo {
@@ -172,6 +189,7 @@
       font-size: 16px;
       font-weight: lighter;
     }
+
   }
 </style>
 <script>
