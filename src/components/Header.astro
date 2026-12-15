@@ -8,7 +8,7 @@ const { color = "black" } = Astro.props;
     <a href="/bespoke">BESPOKE</a>
   </nav>
 
-  <a href="/index" class="logo">
+  <a href="/" class="logo">
     JEPPE VIDSTRUP JEWELRY
   </a>
 
@@ -82,7 +82,7 @@ const { color = "black" } = Astro.props;
     padding: 25px;
     box-sizing: border-box;
     z-index: 100;
-     font-family: p;
+    font-family: p;
   }
   .menu.open {
     display: flex;
@@ -130,22 +130,22 @@ const { color = "black" } = Astro.props;
   .nav-right a:hover {
     color: #999999;
   }
- header.white .logo,
-header.white .nav-left a,
-header.white .nav-right a {
+  header.white .logo,
+  header.white .nav-left a,
+  header.white .nav-right a {
     color: white;
-}
-header.white .burger span {
+  }
+  header.white .burger span {
     background-color: white;
-}
-header.white .logo:hover,
-header.white .nav-left a:hover,
-header.white .nav-right a:hover {
+  }
+  header.white .logo:hover,
+  header.white .nav-left a:hover,
+  header.white .nav-right a:hover {
     color: #999999;
-}
-header.white .burger:hover span {
+  }
+  header.white .burger:hover span {
     background-color: #999999;
-}
+  }
   /* Desktop */
   @media (min-width: 758px) {
     header {
@@ -158,7 +158,6 @@ header.white .burger:hover span {
     .menu,
     .menu.open {
       display: none;
-      
     }
 
     .logo {
@@ -189,7 +188,6 @@ header.white .burger:hover span {
       font-size: 16px;
       font-weight: lighter;
     }
-
   }
 </style>
 <script>
