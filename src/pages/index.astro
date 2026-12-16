@@ -297,12 +297,22 @@ footer a {
 <script>
     const header = document.querySelector("header");
     const scrollCards = document.querySelector(".scroll_cards");
-    const videoCard = document.querySelector(".video_card");
+    const cards = document.querySelectorAll(".scroll_cards .card");
 
-    scrollCards?.addEventListener("scroll", () => {
-        if (!header || !videoCard) return;
-        const isFirstCard = scrollCards.scrollTop < videoCard.clientHeight / 2;
-        header.classList.toggle("white", isFirstCard);
-        header.classList.toggle("black", !isFirstCard);
-    });
+    function updateHeader() {
+        if (!header || !scrollCards || !cards.length) return;
+
+        const currentCard = Math.round(
+            scrollCards.scrollTop / cards[0].clientHeight
+        );
+
+        const isWhite = currentCard === 0 || currentCard === 3;
+
+        header.classList.toggle("white", isWhite);
+        header.classList.toggle("black", !isWhite);
+    }
+
+    scrollCards?.addEventListener("scroll", updateHeader);
+
+    updateHeader();
 </script>

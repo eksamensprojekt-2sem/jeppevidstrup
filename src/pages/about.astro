@@ -3,9 +3,91 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout>
-
+<section id="about">
+<div class="firstsection_about">
+    <div class="about_text">
+    <h1>ABOUT</h1>
+<p>JEPPE VIDSTRUP JEWERLY stems from a passion<br/> for creating unique, custom-made jewelry that lasts a lifetime. 
+<br/><br/>
+Each piece is thoughtfully designed, cast, and <br/>handcrafted in Copenhagen, using only noble metals and natural stones. 
+<br/><br/>
+No ring is ever reproduced, and all chains are <br/>polished and assembled by hand, ensuring that every piece is one of a kind.</p>
+    </div>
+<div class="about_1">
+     <img class="about_img_1" src="/public/img/jeppe.webp" alt="jeppe jewerly" />
+    </div>
+    </div>
+<div class="secondsection_about">
+    <div class="about_text">
+    <h1>DESIGNPROCESS</h1>
+<p>Every piece begins with an idea and is brought to life through careful design and craftsmanship.
+<br/><br/>
+From casting to the final polishing, each piece is individually handcrafted in Copenhagen. No two rings are identical, and every chain is assembled and finished by hand.
+<br/><br/>
+For bespoke orders, I work closely with you to create a personal piece that reflects your individual vision. If you have an idea for a custom piece, please feel free to contact me via email to discuss your vision.
+<br/><a href="mailto:hello@jeppevidstrup.com">
+    hello@jeppevidstrup.com
+</a></p>
+    </div>
+    <div class="about_2">
+        <img class="about_img_2" src="/public/img/aboutme1.webp" alt="jeppe jewerly" />
+    </div>
+    </div>
+ <div class="thirdsection_about">
+    <div class="about_text">
+    <h1>MATERIALS</h1>
+<p>Each piece is handcrafted in Copenhagen using recycled precious metals and natural stones.
+<br/><br/>
+Working with solid 14 and 18 karat gold, 925 sterling silver and 935 Argentium silver, I carefully select materials for their quality, character and lasting beauty.
+<br/><br/>
+Gold-plated pieces are crafted from sterling silver and finished with a layer of 24 karat gold. Each material has its own unique characteristics, naturally evolving over time..</p>
+    </div>
+    <div class="about_3">
+        <img class="about_img_3" src="/public/img/aboutme2.webp" alt="jeppe jewerly" />
+    </div>
+    </div>
+</section>
 </Layout>
 
 <style>
+#about {
+margin: 5rem 1rem 2rem 1rem;
+}
+#about h1 {
+font-family: h1;
+margin-top: 5rem;
+}
+#about p {
+font-family: p;
+margin-bottom: 2rem;
+}
+#about img {
+width: 100%;
+max-height: 350px;
+object-fit: cover;
+}
+@media (min-width: 768px) {
+#about {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+.firstsection_about,
+.secondsection_about,
+.thirdsection_about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+}
+#about img {
+    width: 100%;
+    height: 650px;
+    max-height: none;
+    object-fit: cover;
+    display: block;
+}
+.about_text {
+    padding-right: 3rem;
+}
+}
 
 </style>
