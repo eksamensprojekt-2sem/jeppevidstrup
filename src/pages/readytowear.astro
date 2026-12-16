@@ -1,11 +1,316 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Produktkort from "../components/produktkort.astro";
+const url = "https://qiyresvfmswwzkhvjitn.supabase.co/rest/v1/Readytowear?order=id.asc";
+const key = "sb_publishable_ehrnMdxejjeSwxivWhkyVw_V9Ci-Fai";
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+const data = await fetch(url, options).then((res) => res.json());
+
+console.log(data);
 ---
 
 <Layout>
+  <main>
+    <h1>READY-TO-WEAR</h1>
 
+    <div class="shop_layout">
+      <aside class="kategorier">
+        <button data-filter="all">ALL</button>
+        <button data-filter="bracelet">BRACELETS</button>
+        <button data-filter="necklace">NECKLACES</button>
+        <button data-filter="earring">EARRINGS</button>
+      </aside>
+
+      <section class="shop">
+        <details class="sortering">
+          <summary>SORT BY</summary>
+
+          <div class="sortering_menu">
+            <button type="button" data-sort="low">
+              PRICE LOW TO HIGH
+            </button>
+            <button type="button" data-sort="high">
+              PRICE HIGH TO LOW
+            </button>
+          </div>
+        </details>
+
+        <div class="produkt_grid">
+          {data.map((produkt: any) => (
+            <a class="produktlink" href={`/readytowear/${produkt.id}`} data-name={produkt.name.toLowerCase()}>
+              <Produktkort {...produkt} />
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
 </Layout>
+<script>
+  const knapper = document.querySelectorAll<HTMLButtonElement>(".kategorier button");
 
+  const produkter = document.querySelectorAll<HTMLElement>(".produktlink");
+
+  knapper.forEach((knap) => {
+    knap.addEventListener("click", () => {
+      const filter = knap.dataset.filter;
+      knapper.forEach((btn) => btn.classList.remove("active"));
+      knap.classList.add("active");
+      produkter.forEach((produkt) => {
+        const navn = produkt.dataset.name || "";
+
+        if (filter === "all" || (filter === "earring" && (navn.includes("earring") || navn.includes("stud"))) || (filter !== "earring" && filter && navn.includes(filter))) {
+          produkt.style.display = "block";
+        } else {
+          produkt.style.display = "none";
+        }
+      });
+    });
+  });
+</script>
 <style>
+  /* MOBIL */
 
+  main {
+    padding: 20px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 400;
+    margin-top: 40px;
+    margin-bottom: 25px;
+    font-family: "H1";
+  }
+  h2,
+  p {
+    font-family: "p";
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.3;
+  }
+  .shop_layout {
+    display: grid;
+    grid-template-columns: 28% minmax(0, 1fr);
+    gap: 10px;
+  }
+  .shop {
+    min-width: 0;
+  }
+  .kategorier {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 35px;
+  }
+
+  .kategorier button {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: "p";
+    font-size: 13px;
+    font-weight: 400;
+    color: black;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  .kategorier button:hover {
+    color: #999999;
+  }
+
+  .sortering {
+    display: none;
+    font-family: "p";
+  }
+  .sortering {
+    position: relative;
+    width: fit-content;
+    margin-bottom: 20px;
+    font-family: "p";
+    font-weight: 300;
+    z-index: 10;
+  }
+
+  .sortering summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.3s ease;
+  }
+
+  .sortering summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sortering summary::after {
+    content: "";
+    width: 10px;
+    height: 7px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.3s ease;
+  }
+
+  .sortering[open] summary::after {
+    transform: rotate(225deg);
+  }
+  .sortering_menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    background-color: white;
+    padding: 25px 20px;
+    width: max-content;
+  }
+
+  .sortering_menu button {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: "Work Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: black;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  .sortering_menu button:hover,
+  .sortering summary:hover {
+    color: #999999;
+  }
+
+  .produkt_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 15px;
+    row-gap: 30px;
+  }
+  .produktlink {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .kategorier button.active {
+    color: #999999;
+  }
+  .produkt_grid :global(h2),
+  .produkt_grid :global(p) {
+    font-family: "p";
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.3;
+    margin: 0;
+  }
+  /* DESKTOP */
+
+  @media (min-width: 758px) {
+    main {
+      padding: 20px;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 70px;
+    }
+
+    .shop_layout {
+      grid-template-columns: 1fr 6fr;
+      gap: 20px;
+    }
+
+    .kategorier {
+      gap: 45px;
+      padding-top: 50px;
+    }
+
+    .kategorier button {
+      font-size: 16px;
+    }
+
+    .sortering {
+      display: block;
+      background: white;
+      border: 1px solid #999999;
+      border-radius: 0;
+      padding: 7px 10px;
+      font-family: "p";
+      font-size: 14px;
+      width: 100px;
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+
+    .produkt_grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 25px;
+      row-gap: 30px;
+    }
+    .sortering summary,
+    .sortering_menu button {
+      font-size: 16px;
+    }
+  }
 </style>
+<script>
+  const sortering = document.querySelector<HTMLDetailsElement>(".sortering");
+
+  const sortKnapper = document.querySelectorAll<HTMLButtonElement>(".sortering_menu button");
+
+  const grid = document.querySelector(".produkt_grid");
+
+  const alleProdukter = Array.from(document.querySelectorAll<HTMLElement>(".produktlink"));
+
+  function hentPris(produkt: HTMLElement) {
+    return Number(produkt.dataset.pris?.replace(/[^0-9.]/g, ""));
+  }
+
+  sortKnapper.forEach((knap) => {
+    knap.addEventListener("click", () => {
+      const valg = knap.dataset.sort;
+      const sorterede = [...alleProdukter];
+
+      if (valg === "low") {
+        sorterede.sort((a, b) => hentPris(a) - hentPris(b));
+      }
+
+      if (valg === "high") {
+        sorterede.sort((a, b) => hentPris(b) - hentPris(a));
+      }
+
+      sorterede.forEach((produkt) => {
+        grid?.appendChild(produkt);
+      });
+
+      if (sortering) {
+        sortering.open = false;
+      }
+    });
+  });
+  document.addEventListener("click", (event) => {
+    if (sortering && event.target instanceof Node && !sortering.contains(event.target)) {
+      sortering.open = false;
+    }
+  });
+</script>

@@ -1,0 +1,462 @@
+---
+import Layout from "../../layouts/Layout.astro";
+export async function getStaticPaths() {
+  const url = "https://qiyresvfmswwzkhvjitn.supabase.co/rest/v1/Readytowear?order=id.asc";
+  const key = "sb_publishable_ehrnMdxejjeSwxivWhkyVw_V9Ci-Fai";
+
+  const options = {
+    headers: {
+      apikey: key,
+    },
+  };
+
+  const data = await fetch(url, options).then((res) => res.json());
+
+  return data.map((produkt: any) => ({
+    params: { id: String(produkt.id) },
+    props: { produkt },
+  }));
+}
+
+const { produkt } = Astro.props as {
+  produkt: {
+    id: number;
+    name: string;
+    pris: string;
+    beskrivelse: string;
+    image: string;
+    imagehover: string;
+  };
+};
+---
+
+<Layout>
+  <main>
+    <a class="back" href="/readytowear">
+      &lt; BACK
+    </a>
+
+    <section class="produkt">
+      <img src={produkt.image} alt={produkt.name} />
+
+      <div class="produkt_info">
+        <h1 class="produktnavn">{produkt.name}</h1>
+        <p class="pris">{produkt.pris}</p>
+
+        <p class="beskrivelse">{produkt.beskrivelse}</p>
+
+        <div class="størrelse">
+          <button>SELECT SIZE</button>
+          <button type="button" class="open-guide">
+            SIZE GUIDE?
+          </button>
+        </div>
+
+        <button class="kurv">ADD TO CART</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="size-guide">
+    <button type="button" class="close-guide" aria-label="Luk size guide">
+      X
+    </button>
+    <div class="guide-content">
+      <table>
+        <thead>
+          <tr>
+            <th>BRACELETS</th>
+            <th>CM</th>
+            <th>IN</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            [17, "6.7"],
+            [18, "7.1"],
+            [19, "7.5"],
+            [20, "7.9"],
+            [21, "8.3"],
+          ].map(([cm, inch]) => (
+            <tr>
+              <td></td>
+              <td>{cm}</td>
+              <td>{inch}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <table>
+        <thead>
+          <tr>
+            <th>NECKLACES</th>
+            <th>CM</th>
+            <th>IN</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            [42, "16.5"],
+            [44, "17.3"],
+            [45, "17.7"],
+            [46, "18.1"],
+            [48, "18.9"],
+            [50, "19.7"],
+            [52, "20.5"],
+          ].map(([cm, inch]) => (
+            <tr>
+              <td></td>
+              <td>{cm}</td>
+              <td>{inch}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <table class="ring-table">
+        <thead>
+          <tr>
+            <th>RINGS</th>
+            <th>EU</th>
+            <th>Ø MM</th>
+            <th>UK</th>
+            <th>US</th>
+            <th>JP</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            [45, "14.3", "G", "3.4", "5"],
+            [46, "14.6", "G 1/2", "3.7", "6"],
+            [47, "15", "H 1/2", "4.1", "7"],
+            [48, "15.3", "I 1/2", "4.5", "8"],
+            [49, "15.6", "J", "4.9", "9"],
+            [50, "15.9", "K", "5.3", "10"],
+            [51, "16.2", "K 1/2", "5.7", "10.5"],
+            [52, "16.6", "L 1/2", "6.1", "11.5"],
+            [53, "16.9", "M 1/2", "6.4", "12.5"],
+            [54, "17.2", "N", "6.8", "13.5"],
+            [55, "17.5", "O", "7.2", "14.5"],
+            [56, "17.8", "P", "7.6", "15.5"],
+            [57, "18.1", "P 1/2", "8", "16.5"],
+            [58, "18.5", "Q 1/2", "8.4", "17.5"],
+            [59, "18.8", "R", "8.7", "18.5"],
+            [60, "19.1", "S", "9.1", "19.5"],
+            [61, "19.4", "T", "9.5", "20"],
+            [62, "19.7", "T 1/2", "9.3", "21"],
+            [63, "20.1", "U 1/2", "10.3", "22"],
+            [64, "20.4", "V", "10.7", "23"],
+            [65, "20.7", "W", "11.0", "24"],
+          ].map(([eu, diameter, uk, us, jp]) => (
+            <tr>
+              <td></td>
+              <td>{eu}</td>
+              <td>{diameter}</td>
+              <td>{uk}</td>
+              <td>{us}</td>
+              <td>{jp}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </dialog>
+</Layout>
+<style>
+  /* MOBIL */
+
+  main {
+    padding: 15px;
+  }
+
+  .back {
+    display: inline-block;
+    font-family: "p";
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    color: #111;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .back:hover {
+    color: #999;
+  }
+
+  .produkt {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 65%;
+    margin: 20px auto 60px;
+    font-family: "p";
+    font-size: 15px;
+  }
+
+  .produkt img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+  }
+
+  .produkt_info {
+    margin-top: 15px;
+  }
+
+  h1 {
+    font-size: 25px;
+    font-weight: 300;
+    margin: 0;
+  }
+
+  .pris {
+    font-size: 11px;
+    font-weight: 300;
+    margin: 12px 0 20px;
+  }
+
+  .beskrivelse {
+    font-family: "p";
+  }
+  .produktnavn {
+    font-size: 20px;
+  }
+
+  .pris {
+    font-size: 14px;
+  }
+
+  .størrelse {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .størrelse button {
+    background: white;
+    border: 1px solid black;
+    padding: 10px 15px;
+    font-family: "p";
+    font-size: 10px;
+    font-weight: 300;
+    cursor: pointer;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+  .størrelse button:hover {
+    background-color: #cdcdcd;
+  }
+  .størrelse a {
+    color: #777777;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .kurv {
+    width: 100%;
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .kurv:hover {
+    background-color: #555555;
+  }
+  .produkt_info h1 {
+    font-size: 25px;
+    font-family: "h1";
+  }
+
+  .produkt_info .pris {
+    font-size: 17px;
+    font-family: "p";
+  }
+
+  #size-guide {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 85%;
+    max-width: 650px;
+    max-height: 85dvh;
+    background-color: white;
+    border: none;
+    padding: 25px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    font-family: "p";
+    font-weight: 300;
+    color: #333;
+  }
+
+  #size-guide::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  #size-guide .close-guide {
+    display: block;
+    margin-left: auto;
+    background: none;
+    border: none;
+    font-family: "p";
+    font-size: 20px;
+    font-weight: 300;
+    color: black;
+    cursor: pointer;
+    padding: 0;
+    width: fit-content;
+  }
+
+  .guide-content {
+    margin-top: 40px;
+  }
+
+  #size-guide table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 50px;
+    font-size: 12px;
+  }
+
+  #size-guide th,
+  #size-guide td {
+    padding: 12px 0;
+    text-align: right;
+    font-weight: 300;
+  }
+
+  #size-guide th:first-child,
+  #size-guide td:first-child {
+    text-align: left;
+    width: 65%;
+  }
+
+  #size-guide .ring-table {
+    font-size: 11px;
+  }
+
+  #size-guide .ring-table th:first-child,
+  #size-guide .ring-table td:first-child {
+    width: auto;
+  }
+
+  #size-guide .ring-table th,
+  #size-guide .ring-table td {
+    padding: 12px 2px;
+  }
+
+  @media (min-width: 758px) {
+    main {
+      padding: 20px 40px;
+    }
+
+    .back {
+      font-size: 14px;
+    }
+
+    .produkt {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 10%;
+      width: 90%;
+      margin: 30px auto 100px;
+    }
+    .produkt img {
+      width: 75%;
+      height: auto;
+      justify-self: center;
+    }
+
+    .produkt_info {
+      margin-top: 0;
+      max-width: 500px;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 300;
+    }
+
+    .pris {
+      font-size: 20px;
+      margin: 25px 0 50px;
+    }
+
+    .beskrivelse {
+      display: block;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      white-space: pre-line;
+    }
+
+    .størrelse {
+      width: 260px;
+      margin-bottom: 25px;
+    }
+
+    .størrelse button {
+      font-size: 13px;
+      padding: 12px 20px;
+    }
+
+    .størrelse a {
+      font-size: 13px;
+    }
+
+    .kurv {
+      width: 260px;
+      font-size: 13px;
+      padding: 15px;
+    }
+    .produktnavn {
+      font-size: 32px;
+    }
+
+    .pris {
+      font-size: 18px;
+    }
+    #size-guide {
+      width: 45%;
+      padding: 40px;
+    }
+
+    #size-guide table {
+      font-size: 16px;
+    }
+
+    #size-guide .ring-table {
+      font-size: 14px;
+    }
+
+    #size-guide .close-guide {
+      font-size: 24px;
+    }
+  }
+</style>
+
+<script>
+  const guide = document.querySelector<HTMLDialogElement>("#size-guide");
+  const openButton = document.querySelector(".open-guide");
+  const closeButton = document.querySelector(".close-guide");
+
+  openButton?.addEventListener("click", () => {
+    guide?.showModal();
+  });
+
+  closeButton?.addEventListener("click", () => {
+    guide?.close();
+  });
+</script>
+
+<!-- Sizeguide er lavet med chatgpt -->
