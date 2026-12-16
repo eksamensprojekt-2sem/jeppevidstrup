@@ -21,10 +21,10 @@ import Layout from "../layouts/Layout.astro";
             </a>
         </section>
 		<section class="card gallery_card">
-    <div class="gallery_text">
-        <h2>CRAFTED TO BE UNIQUE</h2>
-        <p>Handcrafted in Copenhagen. <br/> Each piece is individually designed and crafted, making every piece one of a kind.</p>
-    </div>
+ <div class="gallery_text">
+    <h2>CRAFTED TO BE UNIQUE</h2>
+    <h3>Handcrafted in Copenhagen.</h3>
+</div>
     <div class="mini_gallery">
         <img class="gallery_img1" src="/public/img/forsidegalleri2.webp" alt="Silver ring" />
          <img class="gallery_img2" src="/public/img/forsidegalleri1.webp" alt="Silver jewelry" />
@@ -85,7 +85,6 @@ import Layout from "../layouts/Layout.astro";
     object-fit: cover;
     object-position: center;
     display: block;
-    transform: scale(1);
 }
 .image_card {
     z-index: 2;
@@ -141,13 +140,11 @@ import Layout from "../layouts/Layout.astro";
 }
 .gallery_text h2 {
     font-family: "h1";
-    font-size: 28px;
     font-weight: 400;
     margin: 0 0 1.5rem;
 }
-.gallery_text p {
+.gallery_text h3 {
     font-family: "p";
-    font-size: 18px;
     margin: 0;
 }
 .mini_gallery {
@@ -251,7 +248,6 @@ footer a:hover {
 .footer_bund a {
     font-size: 10px;
 }
-
 @media (min-width: 768px) {
  .image_card {
     grid-template-columns: 1fr 1fr;
@@ -259,6 +255,26 @@ footer a:hover {
 }
 .image_card img {
 	height: 100%;
+}
+.gallery_card {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+    padding: 6rem 3rem 2rem;
+    box-sizing: border-box;
+    gap: 2rem;
+}
+.gallery_text {
+    align-self: center;
+	margin-left: 7rem;
+}
+.mini_gallery {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    height: 85svh;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    grid-template-rows: repeat(22, minmax(0, 1fr));
 }
 .footer_grid {
     grid-template-columns: max-content max-content;
