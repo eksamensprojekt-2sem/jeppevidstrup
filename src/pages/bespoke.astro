@@ -3,9 +3,164 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout>
+    <h1>BESPOKE</h1>
+    <button><a href="mailto:hello@jeppevidstrup.com">
+       INQUIRE ABOUT A SIMILAR PEICE
+    </a>
+    </button>
+<section class="gallery">
 
+  <div class="gallery-grid layout-right">
+    <img src="/img/bespoke1.webp" alt="ring1">
+    <img src="/img/bespoke2.webp" alt="ring2">
+    <img src="/img/bespoke3.webp" alt="ring3">
+    <img src="/img/bespoke5mellem.webp" alt="ring5">
+    <img src="/img/bespoke6.webp" alt="ring6">
+    <img src="/img/bespoke4stort.webp" alt="ring4">
+  </div>
+  <div class="gallery-grid layout-left">
+    <img src="/img/bespoke7stort.webp" alt="ring7">
+    <img src="/img/bespoke8.webp" alt="ring8">
+    <img src="/img/bespoke9.webp" alt="ring 9">
+    <img src="/img/bespoke10.webp" alt="ring10">
+    <img src="/img/bespoke11.webp" alt="ring11">
+    <img src="/img/bespoke12mellem.webp" alt="ring12">
+  </div>
+  <div class="gallery-grid layout-right">
+    <img src="/img/bespoke13.webp" alt="ring13">
+    <img src="/img/bespoke14.webp" alt="ring14">
+    <img src="/img/bespoke15.webp" alt="ring15">
+    <img src="/img/bespoke17mellem.webp" alt="ring17">
+    <img src="/img/bespoke18.webp" alt="ring18">
+    <img src="/img/bespoke16stort.webp" alt="ring16">
+  </div>
+   <div class="gallery-grid layout-left">
+    <img src="/img/bespoke19stort.webp" alt="ring19">
+    <img src="/img/bespoke20.webp" alt="ring20">
+    <img src="/img/bespoke21.webp" alt="ring 21">
+    <img src="/img/bespoke22.webp" alt="ring22">
+    <img src="/img/bespoke23.webp" alt="ring23">
+    <img src="/img/bespoke24mellem.webp" alt="ring24">
+  </div>
+</section>
 </Layout>
 
 <style>
+ h1{
+font-family: h1;
+padding-left: 39px;
+ }
+ a{
+    font-family: p;
+ }
+ button{
+background: transparent;
+  border: 1px solid black;
+  margin-left: 39px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+ }
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+}
 
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  /* grid-template-rows: repeat(2, 1fr); */
+  aspect-ratio: 2 / 1;
+  gap: 12px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0; 
+  object-fit: cover;
+  display: block;
+}
+
+
+.gallery-grid img:nth-child(1) { grid-area: a; }
+.gallery-grid img:nth-child(2) { grid-area: b; }
+.gallery-grid img:nth-child(3) { grid-area: c; }
+.gallery-grid img:nth-child(4) { grid-area: d; }
+.gallery-grid img:nth-child(5) { grid-area: e; }
+.gallery-grid img:nth-child(6) { grid-area: f; }
+
+
+.layout-right {
+  grid-template-areas:
+    "a b c f f"
+    "d d e f f";
+}
+
+
+
+.layout-left {
+  grid-template-areas:
+    "a a b c d"
+    "a a e f f";
+}
+ @media (max-width: 600px) {
+    h1{
+font-family: h1;
+padding-left: 24px;
+ }
+ a{
+    font-family: p;
+ }
+ button{
+background: transparent;
+  border: 1px solid black;
+  margin-left: 24px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+ }
+ 
+.gallery {
+  .gallery {
+    gap: 24px;
+    padding: 20px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    aspect-ratio: 3 / 5;
+    gap: 8px;
+  }
+  .gallery-grid img {
+ max-width: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gallery-grid img:nth-child(1) { grid-area: a; }
+.gallery-grid img:nth-child(2) { grid-area: b; }
+.gallery-grid img:nth-child(3) { grid-area: c; }
+.gallery-grid img:nth-child(4) { grid-area: d; }
+.gallery-grid img:nth-child(5) { grid-area: e; }
+.gallery-grid img:nth-child(6) { grid-area: f; }
+
+  .layout-right {
+    grid-template-areas:
+      "a b c"
+      "d d e"
+      "f f f"
+      "f f f";
+  }
+
+  .layout-left {
+    grid-template-areas:
+      "b c d"
+      "e f f"
+      "a a a"
+      "a a a";
+  }
+}
 </style>
