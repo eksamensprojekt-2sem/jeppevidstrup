@@ -23,9 +23,9 @@ Sitet består af flere sider, hvor brugeren kan:
 
 ## Links
 
-- GitHub repository: [Indsæt link]
-- Publiceret website: [Indsæt link]
-- Figma: [Indsæt link]
+- GitHub repository: https://github.com/eksamensprojekt-2sem/jeppevidstrup
+- Publiceret website: https://jeppevidstrupjewlery-2sem-eksamen.netlify.app/
+- Figma: https://www.figma.com/design/GihWGw2u2Pf9wYBjpIeQs7/Eksamensprojekt--Team-3-?node-id=0-1&p=f&t=a4me7Je07mfJdadJ-0
 
 ## Installation og opstart
 
