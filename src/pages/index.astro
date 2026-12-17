@@ -1,67 +1,67 @@
 ---
 import Layout from "../layouts/Layout.astro";
 ---
+
 <Layout headerColor="white" showFooter={false}>
-    <div class="scroll_cards">
-        <section class="card video_card">
-            <video autoplay muted loop playsinline>
-                <source src="/video/header-video.mp4" type="video/mp4" />
-            </video>
-        </section>
-        <section class="card image_card">
-            <a href="/readytowear">
-				      <img class="front_img" src="/img/rockbraceletgold.webp" alt="Ready-to-wear jewelry" />
-					     <img class="front_hover" src="/img/flowbraceletgold.webp" alt="Ready-to-wear hover" />
-                <h2>READY-TO-WEAR</h2>
-            </a>
-            <a href="/bespoke">
-                     <img class="front_img" src="/img/bespoke19stort.webp" alt="Bespoke jewelry" />
-					    <img class="front_hover" src="/img/bespoke5mellem.webp" alt="Bespoke hover" />
-                <h2>BESPOKE ORDERS</h2>
-            </a>
-        </section>
-		<section class="card gallery_card">
- <div class="gallery_text">
-    <h2>CRAFTED TO BE UNIQUE</h2>
-    <h3>Handcrafted in Copenhagen.</h3>
-</div>
-    <div class="mini_gallery">
+  <div class="scroll_cards">
+    <section class="card video_card">
+      <video autoplay muted loop playsinline>
+        <source src="/video/header-video.mp4" type="video/mp4" />
+      </video>
+      <p class="hero_text">Explore our Ready to Wear collection of handcrafted necklaces, bracelets and earrings, or find inspiration for your own custom-made ring in our Bespoke collection.</p>
+    </section>
+    <section class="card image_card">
+      <a class="ready" href="/readytowear">
+        <img class="front_img" src="/img/rockbraceletgold.webp" alt="Ready-to-wear jewelry" />
+        <img class="front_hover" src="/img/flowbraceletgold.webp" alt="Ready-to-wear hover" />
+        <h2>READY-TO-WEAR</h2>
+      </a>
+      <a class="ready2" href="/bespoke">
+        <img class="front_img" src="/img/bespoke19stort.webp" alt="Bespoke jewelry" />
+        <img class="front_hover" src="/img/bespoke5mellem.webp" alt="Bespoke hover" />
+        <h2>BESPOKE ORDERS</h2>
+      </a>
+    </section>
+    <section class="card gallery_card">
+      <div class="gallery_text">
+        <h2>CRAFTED TO BE UNIQUE</h2>
+        <h3>Handcrafted in Copenhagen.</h3>
+      </div>
+      <div class="mini_gallery">
         <img class="gallery_img1" src="/img/forsidegalleri2.webp" alt="Silver ring" />
-         <img class="gallery_img2" src="/img/forsidegalleri1.webp" alt="Silver jewelry" />
-         <img class="gallery_img3" src="/img/aboutme2.webp" alt="Earring" />
-         <img class="gallery_img4" src="/img/forsidegalleri4.webp" alt="Bracelet" />
-         <img class="gallery_img5" src="/img/forsidegalleri5.webp" alt="Silver bracelet" />
-    </div>
-</section>
-<section class="card footer_card" id="footer_card">
-<footer>
-    <div class="footer_grid">
-      <div class="footer_links">
-    <a href="/readytowear">READY-TO-WEAR</a>
-    <a href="/bespoke">BESPOKE</a>
-    <a href="/info">INFORMATIONS</a>
-    <a href="/about">ABOUT</a>
-    <a href="mailto:hello@jeppevidstrup.com">
-        hello@jeppevidstrup.com
-    </a>
-</div>
-        <div class="footer_links">
+        <img class="gallery_img2" src="/img/forsidegalleri1.webp" alt="Silver jewelry" />
+        <img class="gallery_img3" src="/img/aboutme2.webp" alt="Earring" />
+        <img class="gallery_img4" src="/img/forsidegalleri4.webp" alt="Bracelet" />
+        <img class="gallery_img5" src="/img/forsidegalleri5.webp" alt="Silver bracelet" />
+      </div>
+    </section>
+    <section class="card footer_card" id="footer_card">
+      <footer>
+        <div class="footer_grid">
+          <div class="footer_links">
+            <a href="/readytowear">READY-TO-WEAR</a>
+            <a href="/bespoke">BESPOKE</a>
+            <a href="/info">INFORMATIONS</a>
+            <a href="/about">ABOUT</a>
+            <a href="mailto:hello@jeppevidstrup.com">hello@jeppevidstrup.com</a>
+          </div>
+          <div class="footer_links">
             <a href="/info#shipping">SHIPPING</a>
             <a href="/info#returns">RETURNS</a>
             <a href="/info#sizeguide">SIZE GUIDE</a>
             <a href="/info#productcare">PRODUCT CARE</a>
+          </div>
         </div>
-    </div>
-    <div class="footer_bottom">
-        <p>© JEPPE VIDSTRUP JEWELRY</p>
-        <div class="footer_bund">
+        <div class="footer_bottom">
+          <p>© JEPPE VIDSTRUP JEWELRY</p>
+          <div class="footer_bund">
             <a href="/terms">TERMS & CONDITIONS</a>
             <a href="/policy">PRIVACY POLICY</a>
+          </div>
         </div>
-    </div>
-</footer>
-</section>
-    </div>
+      </footer>
+    </section>
+  </div>
 </Layout>
 
 <style>
@@ -69,67 +69,91 @@ import Layout from "../layouts/Layout.astro";
     height: 100svh;
     overflow-y: auto;
     scroll-snap-type: y mandatory;
-}
-.card {
+  }
+  .card {
     height: 100svh;
     scroll-snap-align: start;
     scroll-snap-stop: always;
     background-color: white;
-}
-.video_card {
+  }
+  .video_card {
     overflow: hidden;
-}
-.video_card video {
+  }
+  .video_card video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
     display: block;
-}
-.image_card {
+  }
+  .video_card {
+    position: relative;
+  }
+
+  .hero_text {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    left: 20px;
+    max-width: 280px;
+    margin: 0;
+    color: white;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+    z-index: 2;
+    font-family: "p";
+    margin-bottom: 1dvh;
+    background-color: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 20px 15px rgba(0, 0, 0, 0.3);
+    padding: 10px;
+  }
+
+  .image_card {
     z-index: 2;
     display: grid;
-	grid-template-columns: 1fr;
+    grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr;
-	margin: 6rem;
-	position: relative;
-    overflow: hidden;
-}
-.image_card a {
+    margin: 6rem;
     position: relative;
     overflow: hidden;
-}
-.front_img,
-.front_hover {
+  }
+  .image_card a {
+    position: relative;
+    overflow: hidden;
+  }
+  .front_img,
+  .front_hover {
     width: 100%;
-    height: 460px;
+    height: 100%;
     object-fit: cover;
     display: block;
-    margin-top: 0.5rem;
-}
-.front_hover {
+    margin-top: 3.5rem;
+  }
+  .front_hover {
     position: absolute;
     top: 0;
     left: 0;
     opacity: 0;
     transition: opacity 0.3s ease;
-}
-.image_card a:hover .front_hover {
+  }
+  .image_card a:hover .front_hover {
     opacity: 1;
-}
-.image_card h2 {
+  }
+  .image_card h2 {
     z-index: 3;
-}
-.image_card h2 {
+  }
+  .image_card h2 {
     position: absolute;
     bottom: 2rem;
     width: 100%;
-	font-family: p;
+    font-family: p;
     text-align: center;
     color: white;
     margin: 0;
-}	
-.gallery_card {
+  }
+  .gallery_card {
     background-color: #ebebeb;
     position: relative;
     padding: 6rem 1.5rem 4rem;
@@ -137,17 +161,17 @@ import Layout from "../layouts/Layout.astro";
     display: flex;
     flex-direction: column;
     gap: 2rem;
-}
-.gallery_text h2 {
+  }
+  .gallery_text h2 {
     font-family: "h1";
     font-weight: 400;
     margin: 0 0 1.5rem;
-}
-.gallery_text h3 {
+  }
+  .gallery_text h3 {
     font-family: "p";
     margin: 0;
-}
-.mini_gallery {
+  }
+  .mini_gallery {
     display: grid;
     grid-template-columns: repeat(20, minmax(0, 1fr));
     grid-template-rows: repeat(22, minmax(0, 1fr));
@@ -156,39 +180,39 @@ import Layout from "../layouts/Layout.astro";
     width: 100%;
     max-width: 450px;
     margin: 0 auto;
-}
-.mini_gallery img {
+  }
+  .mini_gallery img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-}
-.gallery_img1 {
+  }
+  .gallery_img1 {
     grid-column: 4 / 9;
     grid-row: 6 / 11;
-}
-.gallery_img2 {
+  }
+  .gallery_img2 {
     grid-column: 9 / 21;
     grid-row: 1 / 11;
-}
-.gallery_img3 {
+  }
+  .gallery_img3 {
     grid-column: 1 / 6;
     grid-row: 11 / 18;
-}
-.gallery_img4 {
+  }
+  .gallery_img4 {
     grid-column: 6 / 15;
     grid-row: 11 / 23;
-}
-.gallery_img5 {
+  }
+  .gallery_img5 {
     grid-column: 15 / 20;
     grid-row: 11 / 16;
-}
-footer {
+  }
+  footer {
     background-color: #000000;
     color: #ffffff;
     padding: 1.5rem 2rem 2rem;
-    }
-.footer_card {
+  }
+  .footer_card {
     height: 100svh;
     scroll-snap-align: start;
     scroll-snap-stop: always;
@@ -198,137 +222,147 @@ footer {
     padding: 6rem 2rem;
     box-sizing: border-box;
     overflow-y: auto;
-	background-color: #000000;
-}
-.footer_card footer {
+    background-color: #000000;
+  }
+  .footer_card footer {
     width: 100%;
     margin: 0;
-}
-.footer_grid {
+  }
+  .footer_grid {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 1rem;
-}
-.footer_links {
+  }
+  .footer_links {
     display: flex;
     flex-direction: column;
     gap: 1.3rem;
     margin-left: 2rem;
     margin-top: 2rem;
-}
-footer a {
+  }
+  footer a {
     color: #ffffff;
     text-decoration: none;
     font-size: 13px;
     font-family: p;
-}
-footer a:hover {
+  }
+  footer a:hover {
     color: #999999;
-}
-.footer_mail {
+  }
+  .footer_mail {
     display: block;
     margin-top: 1.5rem;
     font-size: 14px;
     margin-left: 2rem;
-}
-.footer_bottom {
+  }
+  .footer_bottom {
     text-align: center;
     margin-top: 2rem;
-}
-.footer_bottom p {
+  }
+  .footer_bottom p {
     font-size: 12px;
     margin-bottom: 0.5rem;
     font-family: h1;
-}
-.footer_bund {
+  }
+  .footer_bund {
     display: flex;
     justify-content: center;
     gap: 2rem;
-}
-.footer_bund a {
+  }
+  .footer_bund a {
     font-size: 10px;
-}
-@media (min-width: 768px) {
- .image_card {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr;
-}
-.image_card img {
-	height: 100%;
-}
-.gallery_card {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    align-items: center;
-    padding: 6rem 3rem 2rem;
-    box-sizing: border-box;
-    gap: 2rem;
-}
-.gallery_text {
-    align-self: center;
-	margin-left: 7rem;
-}
-.mini_gallery {
-    width: 100%;
-    max-width: 800px;
-    margin: 0 auto;
-    height: 85svh;
-    grid-template-columns: repeat(20, minmax(0, 1fr));
-    grid-template-rows: repeat(22, minmax(0, 1fr));
-}
-.footer_grid {
-    grid-template-columns: max-content max-content;
-    justify-content: center;
-    gap: 12rem;
-    margin: 0 auto;
-}
-.footer_card {
-    padding: 8rem 6rem;
-}
-.footer_mail {
-    max-width: 850px;
-    margin: 6rem auto 0;
-}
-footer {
-    align-items: center;
-}
-.footer_links {
-}
-footer a {
-    font-size: 16px;
-}
-.footer_bottom p  {
-    font-size: 15px;
-}
-.footer_bund a {
-     font-size: 13px;
-}
-}
-@media (prefers-reduced-motion: reduce) {
-.card {
-    position: relative;
-}
-}
+  }
+
+  @media (min-width: 768px) {
+    .image_card {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr;
+      gap: 2rem;
+    }
+    .image_card img {
+      height: 90%;
+      margin-top: 3.5rem;
+      margin-bottom: 2rem;
+    }
+    .hero_text {
+      bottom: 30px;
+      right: 30px;
+      max-width: 400px;
+      font-size: 16px;
+      max-width: 22rem;
+      font-size: 15px;
+    }
+    .gallery_card {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      align-items: center;
+      padding: 6rem 3rem 2rem;
+      box-sizing: border-box;
+      gap: 2rem;
+    }
+    .gallery_text {
+      align-self: center;
+      margin-left: 7rem;
+    }
+    .mini_gallery {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      height: 85svh;
+      grid-template-columns: repeat(20, minmax(0, 1fr));
+      grid-template-rows: repeat(22, minmax(0, 1fr));
+    }
+    .footer_grid {
+      grid-template-columns: max-content max-content;
+      justify-content: center;
+      gap: 12rem;
+      margin: 0 auto;
+    }
+    .footer_card {
+      padding: 8rem 6rem;
+    }
+    .footer_mail {
+      max-width: 850px;
+      margin: 6rem auto 0;
+    }
+    footer {
+      align-items: center;
+    }
+    .footer_links {
+    }
+    footer a {
+      font-size: 16px;
+    }
+    .footer_bottom p {
+      font-size: 15px;
+    }
+    .footer_bund a {
+      font-size: 13px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      position: relative;
+    }
+  }
 </style>
 <script>
-    const header = document.querySelector("header");
-    const scrollCards = document.querySelector(".scroll_cards");
-    const cards = document.querySelectorAll(".scroll_cards .card");
+  const header = document.querySelector("header");
+  const scrollCards = document.querySelector(".scroll_cards");
+  const cards = document.querySelectorAll(".scroll_cards .card");
 
-    function updateHeader() {
-        if (!header || !scrollCards || !cards.length) return;
+  function updateHeader() {
+    if (!header || !scrollCards || !cards.length) return;
 
-        const currentCard = Math.round(
-            scrollCards.scrollTop / cards[0].clientHeight
-        );
+    const currentCard = Math.round(scrollCards.scrollTop / cards[0].clientHeight);
 
-        const isWhite = currentCard === 0 || currentCard === 3;
+    const isWhite = currentCard === 0 || currentCard === 3;
 
-        header.classList.toggle("white", isWhite);
-        header.classList.toggle("black", !isWhite);
-    }
+    header.classList.toggle("white", isWhite);
+    header.classList.toggle("black", !isWhite);
+  }
 
-    scrollCards?.addEventListener("scroll", updateHeader);
+  scrollCards?.addEventListener("scroll", updateHeader);
 
-    updateHeader();
+  updateHeader();
 </script>

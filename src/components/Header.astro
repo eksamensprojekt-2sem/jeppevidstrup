@@ -2,6 +2,7 @@
 const { color = "black" } = Astro.props;
 const isHome = Astro.url.pathname === "/";
 ---
+
 <header class:list={[color, { home_header: isHome }]}>
   <nav class="nav-left">
     <a href="/readytowear">READY-TO-WEAR</a>
@@ -32,7 +33,7 @@ const isHome = Astro.url.pathname === "/";
 </header>
 <style>
   /* mobile first */
- header {
+  header {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -44,11 +45,11 @@ const isHome = Astro.url.pathname === "/";
     width: 100%;
     box-sizing: border-box;
     z-index: 100;
-}
-header.home_header {
+  }
+  header.home_header {
     position: fixed;
     background-color: transparent;
-}
+  }
   .logo {
     font-family: "h1";
     font-size: 20px;
@@ -86,6 +87,8 @@ header.home_header {
     box-sizing: border-box;
     z-index: 100;
     font-family: p;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 20px 15px rgba(0, 0, 0, 0.3);
   }
   .menu.open {
     display: flex;

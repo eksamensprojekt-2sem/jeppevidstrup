@@ -412,7 +412,7 @@ import Layout from "../layouts/Layout.astro";
     font-size: 18px;
     margin: 0 0 1rem;
     font-weight: 900;
-    font-family: p;
+    font-family: "h1";
   }
   .info_box p {
     font-size: 16px;
@@ -539,6 +539,7 @@ import Layout from "../layouts/Layout.astro";
   buttons.forEach((button) => {
     button.addEventListener("click", () => {
       const id = button.getAttribute("data-dialog");
+      if (!id) return;
       const dialog = document.getElementById(id);
 
       if (dialog instanceof HTMLDialogElement) {
