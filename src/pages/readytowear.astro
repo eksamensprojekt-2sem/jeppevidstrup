@@ -39,10 +39,9 @@ console.log(data);
             </button>
           </div>
         </details>
-
         <div class="produkt_grid">
           {data.map((produkt: any) => (
-            <a class="produktlink" href={`/readytowear/${produkt.id}`} data-name={produkt.name.toLowerCase()}>
+            <a class="produktlink" href={`/readytowear/${produkt.id}`} data-name={produkt.name.toLowerCase()} data-pris={produkt.pris}>
               <Produktkort {...produkt} />
             </a>
           ))}
@@ -209,6 +208,71 @@ console.log(data);
     color: inherit;
     cursor: pointer;
     min-width: 0;
+  }
+  .sortering {
+    position: relative;
+    width: fit-content;
+    min-width: max-content;
+    border: 1px solid #999;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    background: white;
+    z-index: 10;
+  }
+
+  .sortering summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    white-space: nowrap;
+    font-family: "Work Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .sortering summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 1px solid black;
+    border-bottom: 1px solid black;
+    transform: rotate(45deg);
+    transition: transform 0.3s;
+  }
+
+  .sortering[open] summary::after {
+    transform: rotate(225deg);
+  }
+
+  .sortering_menu {
+    position: absolute;
+    top: 100%;
+    left: -1px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+    width: max-content;
+    border: 1px solid #999;
+  }
+
+  .sortering_menu button {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: "Work Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .sortering_menu button:hover {
+    color: #999;
   }
   .kategorier button.active {
     color: #999999;
