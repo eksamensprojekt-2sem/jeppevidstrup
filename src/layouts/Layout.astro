@@ -7,17 +7,18 @@ const { headerColor = "black", showFooter = true } = Astro.props;
 
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Jeppe Vidstrup</title>
-    </head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeppe Vidstrup</title>
+    <link rel="icon" href="/favicon/favicon.png" />
+  </head>
 
-    <body>
-   <Header color={headerColor} />
-        <main>
-            <slot />
-        </main>
+  <body>
+    <Header color={headerColor} />
+    <main>
+      <slot />
+    </main>
     {showFooter && <Footer />}
-    </body>
+  </body>
 </html>
