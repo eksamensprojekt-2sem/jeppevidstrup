@@ -3,7 +3,7 @@
 ## Projektbeskrivelse
 
 Dette projekt er lavet som en del af vores eksamensprojekt
-på 2. semester på multimediedesigneruddannelsen.
+på 2. semester på multimediedesignuddannelsen.
 
 Vi har udviklet et responsivt og dynamisk website for
 smykkebrandet Jeppe Vidstrup med Astro, HTML, CSS,
@@ -276,7 +276,9 @@ Formålet med disse tiltag er at reducere unødvendig dataoverførsel, forbedre 
 
 Under udviklingen af hjemmesiden har vi oplevet forskellige tekniske og kommunikative udfordringer.
 
-En af vores udfordringer var at kode vores cards på forsiden, da vi ikke tidligere havde arbejdet med denne type scroll-effekt. Derudover havde vi udfordringer med vores header, som skulle skifte farve fra sort til hvid, når brugeren scrollede gennem de forskellige cards.
+En af vores udfordringer var at kode vores cards på forsiden, da vi ikke tidligere havde arbejdet med denne type scroll-effekt. Derudover havde vi udfordringer med vores header, som skulle skifte farve fra sort til hvid, når brugeren scrollede gennem de forskellige cards. En anden udfordring var igen på forsiden hvor vi skulle fjerne footeren, og gøre showfooter(false). Ud over det har vi enkelte popop effekter og andre småting som vi har brugt i hjemmesiden.
+
+ChatGPT hjalp os med at anvende Astro Props til at definere navigationens farve samt JavaScript til at registrere brugerens scroll og ændre farven mellem sort og hvid.
 
 Til disse udfordringer har vi anvendt ChatGPT som et hjælpemiddel til fejlsøgning og sparring omkring koden.
 
